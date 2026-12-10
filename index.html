@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Kanban Workspace</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon"></span>
+            <h1>TaskFlow</h1>
+        </div>
+
+        <p class="header-subtitle">Your team's workspace</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <section class="welcome-section">
+            <div>
+                <h2>My Workspace</h2>
+                <p>Organize your tasks and track your progress.</p>
+            </div>
+
+            <button class="add-task-btn">+ Add Task</button>
+        </section>
+
+        <!-- Kanban Board -->
+        <section class="kanban-board">
+
+            <!-- To Do Column -->
+            <div class="kanban-column">
+                <div class="column-header">
+                    <h3>To Do</h3>
+                    <span class="task-count">2</span>
+                </div>
+
+                <div class="task-list">
+
+                    <article class="task-card">
+                        <span class="priority high">High Priority</span>
+                        <h4>Design landing page</h4>
+                        <p>Create the initial landing page layout.</p>
+                        <div class="task-footer">
+                            <span>Due: 15 Dec 2026</span>
+                        </div>
+                    </article>
+
+                    <article class="task-card">
+                        <span class="priority medium">Medium Priority</span>
+                        <h4>Prepare project documentation</h4>
+                        <p>Write the initial project README.</p>
+                        <div class="task-footer">
+                            <span>Due: 17 Dec 2026</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- In Progress Column -->
+            <div class="kanban-column">
+                <div class="column-header">
+                    <h3>In Progress</h3>
+                    <span class="task-count">2</span>
+                </div>
+
+                <div class="task-list">
+
+                    <article class="task-card">
+                        <span class="priority high">High Priority</span>
+                        <h4>Build dashboard UI</h4>
+                        <p>Develop the main dashboard structure.</p>
+                        <div class="task-footer">
+                            <span>Due: 18 Dec 2026</span>
+                        </div>
+                    </article>
+
+                    <article class="task-card">
+                        <span class="priority low">Low Priority</span>
+                        <h4>Explore color palettes</h4>
+                        <p>Choose a suitable color scheme.</p>
+                        <div class="task-footer">
+                            <span>Due: 20 Dec 2026</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- Done Column -->
+            <div class="kanban-column">
+                <div class="column-header">
+                    <h3>Done</h3>
+                    <span class="task-count">1</span>
+                </div>
+
+                <div class="task-list">
+
+                    <article class="task-card">
+                        <span class="priority medium">Medium Priority</span>
+                        <h4>Initialize GitHub repository</h4>
+                        <p>Create the repository and project structure.</p>
+                        <div class="task-footer">
+                            <span>Completed</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
