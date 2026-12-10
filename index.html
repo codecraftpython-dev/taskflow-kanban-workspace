@@ -27,7 +27,26 @@
                 <p>Organize your tasks and track your progress.</p>
             </div>
 
-            <button class="add-task-btn">+ Add Task</button>
+            
+
+            <form class="add-task-form">
+                <input
+                    type="text"
+                    placeholder="Enter task title"
+                    aria-label="Task title"
+                >
+
+                <select aria-label="Select task priority">
+                    <option value="">Select Priority</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <button type="button" class="add-task-btn">
+                    + Add Task
+                </button>
+            </form>
         </section>
 
         <!-- Kanban Board -->
@@ -107,7 +126,7 @@
                         <h4>Initialize GitHub repository</h4>
                         <p>Create the repository and project structure.</p>
                         <div class="task-footer">
-                            <span>Completed</span>
+                            <span>Due: 12 Dec 2026 · Completed</span>
                         </div>
                     </article>
 
