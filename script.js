@@ -62,7 +62,7 @@ function render() {
 
         actions.innerHTML = `
             <button type="button" class="move-left" data-id="${task.id}" ${currentIndex === 0 ? "disabled" : ""}>←</button>
-            <button type="button" class="move-right" data-id="${task.id}" ${currentIndex === statusOrder.length - 1 ? "disabled" : ""}}>→</button>
+            <button type="button" class="move-right" data-id="${task.id}" ${currentIndex === statusOrder.length - 1 ? "disabled" : ""}>→</button>
             <button type="button" class="delete-task" data-id="${task.id}">Delete</button>
         `;
 
