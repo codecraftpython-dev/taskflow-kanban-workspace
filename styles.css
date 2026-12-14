@@ -274,3 +274,44 @@ body {
         font-size: 19px;
     }
 }
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.task-actions button {
+    padding: 6px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #374151;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.task-actions button:hover:not(:disabled) {
+    background: #eef2ff;
+    border-color: #4f46e5;
+    color: #4f46e5;
+}
+
+.task-actions button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.task-actions .delete-task {
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+.task-actions .delete-task:hover {
+    background: #fef2f2;
+    border-color: #dc2626;
+}
+
+

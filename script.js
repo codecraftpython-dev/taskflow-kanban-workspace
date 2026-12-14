@@ -47,6 +47,9 @@ function render() {
         const taskCard = document.createElement("article");
         taskCard.className = "task-card";
 
+        const statusOrder = ["todo", "doing", "done"];
+        const currentIndex = statusOrder.indexOf(task.status);
+
         taskCard.innerHTML = `
             <span class="priority ${task.priority}">
                 ${task.priority.charAt(0).toUpperCase() + task.priority.slice(1)} Priority
@@ -55,8 +58,8 @@ function render() {
             <h4>${task.title}</h4>
 
             <div class="task-actions">
-                <button class="move-left" data-id="${task.id}">←</button>
-                <button class="move-right" data-id="${task.id}">→</button>
+                <button class="move-left" data-id="${task.id}"${currentIndex === 0 ? "disabled" : ""}>←</button>
+                <button class="move-right" data-id="${task.id}"${currentIndex === 2 ? "disabled" : ""}>→</button>
                 <button class="delete-task" data-id="${task.id}">Delete</button>
             </div>
         `;
