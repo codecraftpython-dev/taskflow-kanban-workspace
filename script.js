@@ -97,6 +97,11 @@ addTaskForm.addEventListener("submit", function (event) {
         return;
     }
 
+    if (priority === "") {
+        alert("Please select a task priority.");
+        return;
+    }
+
     const newTask = {
         id: Date.now(),
         title: title,
