@@ -31,6 +31,7 @@ const tasks = [
     }
 ];
 
+const statusOrder = ["todo", "doing", "done"];
 const taskLists = document.querySelectorAll(".task-list");
 const taskCounts = document.querySelectorAll(".task-count");
 
@@ -47,29 +48,33 @@ function render() {
         const taskCard = document.createElement("article");
         taskCard.className = "task-card";
 
-        const statusOrder = ["todo", "doing", "done"];
         const currentIndex = statusOrder.indexOf(task.status);
 
-        taskCard.innerHTML = `
-            <span class="priority ${task.priority}">
-                ${task.priority.charAt(0).toUpperCase() + task.priority.slice(1)} Priority
-            </span>
+        const priorityLabel = document.createElement("span");
+        priorityLabel.className = `priority ${task.priority}`;
+        priorityLabel.textContent = `${task.priority.charAt(0).toUpperCase() + task.priority.slice(1)} Priority`;
 
-            <h4>${task.title}</h4>
+        const taskTitle = document.createElement("h4");
+        taskTitle.textContent = task.title;
 
-            <div class="task-actions">
-                <button class="move-left" data-id="${task.id}"${currentIndex === 0 ? "disabled" : ""}>←</button>
-                <button class="move-right" data-id="${task.id}"${currentIndex === 2 ? "disabled" : ""}>→</button>
-                <button class="delete-task" data-id="${task.id}">Delete</button>
-            </div>
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        actions.innerHTML = `
+            <button type="button" class="move-left" data-id="${task.id}" ${currentIndex === 0 ? "disabled" : ""}>←</button>
+            <button type="button" class="move-right" data-id="${task.id}" ${currentIndex === statusOrder.length - 1 ? "disabled" : ""}}>→</button>
+            <button type="button" class="delete-task" data-id="${task.id}">Delete</button>
         `;
+
+        taskCard.append(priorityLabel, taskTitle, actions);
+
 
         taskList.appendChild(taskCard);
     });
 
     taskCounts.forEach((count, index) => {
         count.textContent = tasks.filter(
-            task => task.status === ["todo", "doing", "done"][index]
+            task => task.status === statusOrder[index]
         ).length;
     });
 }
@@ -123,7 +128,6 @@ kanbanBoard.addEventListener("click", function (event) {
         button.classList.contains("move-left") ||
         button.classList.contains("move-right")
     ) {
-        const statusOrder = ["todo", "doing", "done"];
 
         const task = tasks.find(task => task.id === taskId);
 
@@ -133,7 +137,7 @@ kanbanBoard.addEventListener("click", function (event) {
             task.status = statusOrder[currentIndex - 1];
         }
 
-        if (button.classList.contains("move-right") && currentIndex < 2) {
+        if (button.classList.contains("move-right") && currentIndex < statusOrder.length - 1) {
             task.status = statusOrder[currentIndex + 1];
         }
 
