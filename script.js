@@ -1,0 +1,115 @@
+const tasks = [
+    {
+        id: 1,
+        title: "Design homepage layout",
+        priority: "high",
+        status: "todo"
+    },
+    {
+        id: 2,
+        title: "Create responsive navigation",
+        priority: "medium",
+        status: "todo"
+    },
+    {
+        id: 3,
+        title: "Build task card component",
+        priority: "high",
+        status: "doing"
+    },
+    {
+        id: 4,
+        title: "Update project documentation",
+        priority: "low",
+        status: "doing"
+    },
+    {
+        id: 5,
+        title: "Review completed tasks",
+        priority: "medium",
+        status: "done"
+    }
+];
+
+const taskLists = document.querySelectorAll(".task-list");
+const taskCounts = document.querySelectorAll(".task-count");
+
+function render() {
+    taskLists.forEach(list => {
+        list.innerHTML = "";
+    });
+
+    tasks.forEach(task => {
+        const taskList = document.querySelector(
+            `[data-status="${task.status}"]`
+        );
+
+        const taskCard = document.createElement("article");
+        taskCard.className = "task-card";
+
+        taskCard.innerHTML = `
+            <span class="priority ${task.priority}">
+                ${task.priority.charAt(0).toUpperCase() + task.priority.slice(1)} Priority
+            </span>
+
+            <h4>${task.title}</h4>
+
+            <div class="task-actions">
+                <button class="move-left" data-id="${task.id}">←</button>
+                <button class="move-right" data-id="${task.id}">→</button>
+                <button class="delete-task" data-id="${task.id}">Delete</button>
+            </div>
+        `;
+
+        taskList.appendChild(taskCard);
+    });
+
+    taskCounts.forEach((count, index) => {
+        count.textContent = tasks.filter(
+            task => task.status === ["todo", "doing", "done"][index]
+        ).length;
+    });
+}
+
+render();
+
+
+const addTaskForm = document.querySelector(".add-task-form");
+const taskInput = document.querySelector(".add-task-form input");
+const prioritySelect = document.querySelector(".add-task-form select");
+
+addTaskForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const title = taskInput.value.trim();
+    const priority = prioritySelect.value;
+
+    if (title === "") {
+        alert("Please enter a task title.");
+        return;
+    }
+
+    const newTask = {
+        id: Date.now(),
+        title: title,
+        priority: priority,
+        status: "todo"
+    };
+
+    tasks.push(newTask);
+
+    render();
+
+    addTaskForm.reset();
+});
+
+
+
+
+
+
+
+
+
+
+
