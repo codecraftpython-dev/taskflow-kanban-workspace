@@ -105,7 +105,51 @@ addTaskForm.addEventListener("submit", function (event) {
 
 
 
+const kanbanBoard = document.querySelector(".kanban-board");
 
+kanbanBoard.addEventListener("click", function (event) {
+    const button = event.target.closest("button");
+
+    if (!button) {
+        return;
+    }
+
+    const taskId = Number(button.dataset.id);
+
+    if (
+        button.classList.contains("move-left") ||
+        button.classList.contains("move-right")
+    ) {
+        const statusOrder = ["todo", "doing", "done"];
+
+        const task = tasks.find(task => task.id === taskId);
+
+        const currentIndex = statusOrder.indexOf(task.status);
+
+        if (button.classList.contains("move-left") && currentIndex > 0) {
+            task.status = statusOrder[currentIndex - 1];
+        }
+
+        if (button.classList.contains("move-right") && currentIndex < 2) {
+            task.status = statusOrder[currentIndex + 1];
+        }
+
+        render();
+    }
+
+    if (button.classList.contains("delete-task")) {
+        const shouldDelete = confirm("Are you sure you want to delete this task?");
+
+        if (shouldDelete) {
+            const taskIndex = tasks.findIndex(task => task.id === taskId);
+
+            if (taskIndex !== -1) {
+                tasks.splice(taskIndex, 1);
+                render();
+            }
+        }
+    }
+});
 
 
 
