@@ -1,25 +1,31 @@
 # TaskFlow – Kanban Workspace
 
-TaskFlow is a simple and responsive Kanban board designed to organize tasks and track project progress.
+TaskFlow is a simple and responsive Kanban board built to organize tasks and track project progress. It allows users to add, move, and delete tasks across different workflow stages.
 
 ## Features
 
 - Three task columns: To Do, In Progress, and Done.
-- Sample task cards with titles and descriptions.
-- Low, Medium, and High priority labels.
-- Task due dates.
-- Static Add Task form UI.
+- Add new tasks with title and priority.
+- High, Medium, and Low priority labels.
+- Task validation to prevent empty titles and missing priorities.
+- Move tasks between columns using navigation buttons.
+- Delete tasks with a confirmation dialog.
+- Automatically updated task counts.
+- Disabled navigation arrows at column boundaries.
 - Responsive layout for desktop and mobile screens.
 
 ## Tech Stack
 
 - HTML5
 - CSS3
-- JavaScript (planned for future functionality)
+- Vanilla JavaScript
+- DOM Manipulation
+- JavaScript Arrays
+- Event Listeners and Event Delegation
 
 ## Project Structure
 
-```
+```text
 taskflow-kanban-workspace/
 │
 ├── assets/
@@ -30,6 +36,7 @@ taskflow-kanban-workspace/
 ├── script.js
 └── README.md
 ```
+
 ## Getting Started
 
 1. Clone this repository:
@@ -42,14 +49,25 @@ taskflow-kanban-workspace/
 
 3. Open `index.html` in your browser or use the Live Server extension.
 
+## How It Works
+
+- Tasks are stored in a JavaScript array of objects.
+- The `render()` function dynamically displays tasks in their respective columns.
+- Users can add tasks by submitting the form.
+- Move buttons update task status.
+- Delete buttons remove tasks after confirmation.
+- Column counts update automatically whenever the board changes.
+
+**Note:** Tasks are currently stored in memory and reset when the page is reloaded.
+
 ## Current Status
 
-Week 1 – Static Kanban board UI completed.
+**Week 1:** Static Kanban board UI completed.
 
-The Add Task form is currently a static interface. Interactive functionality will be added in future development milestones.
+**Week 2:** Interactive Kanban board functionality completed using JavaScript.
 
 ## Author
 
 **CodeCraftPython**
 
-GitHub: [codecraftpython-dev](https://github.com/codecraftpython-dev)
+GitHub: https://github.com/codecraftpython-dev
