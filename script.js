@@ -1,35 +1,27 @@
-const tasks = [
-    {
-        id: 1,
-        title: "Design homepage layout",
-        priority: "high",
-        status: "todo"
-    },
-    {
-        id: 2,
-        title: "Create responsive navigation",
-        priority: "medium",
-        status: "todo"
-    },
-    {
-        id: 3,
-        title: "Build task card component",
-        priority: "high",
-        status: "doing"
-    },
-    {
-        id: 4,
-        title: "Update project documentation",
-        priority: "low",
-        status: "doing"
-    },
-    {
-        id: 5,
-        title: "Review completed tasks",
-        priority: "medium",
-        status: "done"
-    }
-];
+let tasks = [];
+
+try {
+    const savedTasks = localStorage.getItem("taskflowTasks");
+    tasks = savedTasks ? JSON.parse(savedTasks) : [];
+} catch (error) {
+    console.error("Error loading saved tasks:", error);
+    tasks = [];
+}
+
+function saveTasks() {
+    localStorage.setItem("taskflowTasks", JSON.stringify(tasks));
+}
+
+
+const searchInput = document.querySelector("#task-search");
+
+let searchQuery = "";
+
+searchInput.addEventListener("input", function () {
+    searchQuery = this.value.trim().toLowerCase();
+    render();
+});
+
 
 const statusOrder = ["todo", "doing", "done"];
 const taskLists = document.querySelectorAll(".task-list");
@@ -40,7 +32,11 @@ function render() {
         list.innerHTML = "";
     });
 
-    tasks.forEach(task => {
+        const filteredTasks = tasks.filter(task =>
+        task.title.toLowerCase().includes(searchQuery)
+        );
+
+    filteredTasks.forEach(task => {
         const taskList = document.querySelector(
             `[data-status="${task.status}"]`
         );
@@ -110,6 +106,7 @@ addTaskForm.addEventListener("submit", function (event) {
     };
 
     tasks.push(newTask);
+    saveTasks();
 
     render();
 
@@ -146,7 +143,9 @@ kanbanBoard.addEventListener("click", function (event) {
             task.status = statusOrder[currentIndex + 1];
         }
 
+        saveTasks();
         render();
+
     }
 
     if (button.classList.contains("delete-task")) {
@@ -157,6 +156,7 @@ kanbanBoard.addEventListener("click", function (event) {
 
             if (taskIndex !== -1) {
                 tasks.splice(taskIndex, 1);
+                saveTasks();
                 render();
             }
         }
@@ -164,7 +164,46 @@ kanbanBoard.addEventListener("click", function (event) {
 });
 
 
+const importTaskButton = document.querySelector(".import-task-btn");
 
+importTaskButton.addEventListener("click", async function () {
+    importTaskButton.textContent = "Importing...";
+    importTaskButton.disabled = true;
+
+    try {
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/todos?_limit=5"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch sample tasks.");
+        }
+
+        const importedTasks = await response.json();
+
+        importedTasks.forEach(item => {
+            const newTask = {
+                id: Date.now() + Math.random(),
+                title: item.title,
+                priority: "medium",
+                status: item.completed ? "done" : "todo"
+            };
+
+            tasks.push(newTask);
+        });
+
+        saveTasks();
+        render();
+
+    } catch (error) {
+        alert("Unable to import tasks. Please check your internet connection and try again.");
+        console.error("Import error:", error);
+
+    } finally {
+        importTaskButton.textContent = "Import Sample Tasks";
+        importTaskButton.disabled = false;
+    }
+});
 
 
 

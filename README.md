@@ -13,6 +13,13 @@ TaskFlow is a simple and responsive Kanban board built to organize tasks and tra
 - Automatically updated task counts.
 - Disabled navigation arrows at column boundaries.
 - Responsive layout for desktop and mobile screens.
+- Save tasks using browser localStorage.
+- Tasks remain available after refreshing the page.
+- Import sample tasks using the Fetch API.
+- Fetch sample data from JSONPlaceholder.
+- Display loading state while importing tasks.
+- Handle API errors using try/catch.
+- Search and filter tasks by title in real time.
 
 ## Tech Stack
 
@@ -62,9 +69,9 @@ taskflow-kanban-workspace/
 
 ## Current Status
 
-**Week 1:** Static Kanban board UI completed.
-
-**Week 2:** Interactive Kanban board functionality completed using JavaScript.
+- Week 1: Static Kanban board UI completed.
+- Week 2: Interactive task management completed.
+- Week 3: Local storage, API integration, and live search completed.
 
 ## Author
 
