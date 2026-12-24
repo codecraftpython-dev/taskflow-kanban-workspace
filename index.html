@@ -43,6 +43,12 @@
                     <option value="high">High</option>
                 </select>
 
+                <input
+                    type="date"
+                    class="task-due-date"
+                    aria-label="Task due date"
+                >
+
                 <button type="submit" class="add-task-btn">
                     + Add Task
                 </button>
@@ -64,6 +70,19 @@
 
 
         </section>
+
+        <section class="progress-section">
+            <div class="progress-info">
+                <h3>Task Completion</h3>
+                <span id="progress-text">0% Complete</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-bar" class="progress-fill"></div>
+            </div>
+        </section>
+
+
 
         <!-- Kanban Board -->
         <section class="kanban-board">

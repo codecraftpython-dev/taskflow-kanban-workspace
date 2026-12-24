@@ -357,6 +357,148 @@ body {
     cursor: not-allowed;
 }
 
+.task-card {
+    cursor: grab;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.task-card:active {
+    cursor: grabbing;
+}
+
+.task-card.dragging {
+    opacity: 0.4;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 150px;
+}
+
+.task-list.drag-over {
+    background: #eef2ff;
+    border: 2px dashed #4f46e5;
+    border-radius: 10px;
+}
 
 
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #6366f1;
+    outline-offset: 3px;
+}
+
+.task-card:focus-visible {
+    outline: 3px solid #6366f1;
+    outline-offset: 3px;
+}
+
+
+@media (max-width: 600px) {
+
+    .container {
+        margin: 24px auto;
+        padding: 0 16px;
+    }
+
+    .header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .add-task-form {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .add-task-form input,
+    .add-task-form select,
+    .add-task-btn,
+    .import-task-btn {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .search-container input {
+        max-width: 100%;
+    }
+
+    .kanban-column {
+        padding: 14px;
+    }
+
+    .task-actions {
+        flex-wrap: wrap;
+    }
+
+    .task-actions button {
+        padding: 8px 12px;
+    }
+}
+
+/* Task Completion Progress Bar */
+.progress-section {
+    margin: 24px 0;
+    padding: 18px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 10px;
+}
+
+.progress-info h3 {
+    font-size: 16px;
+    color: #1f2937;
+}
+
+#progress-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4f46e5;
+}
+
+.progress-track {
+    width: 100%;
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #4f46e5;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+
+/* Task Due Date */
+.task-due-date-label {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 8px;
+}
+
+/* Overdue Task Warning */
+.task-due-date-label.overdue {
+    color: #dc2626;
+    font-weight: 700;
+    background: #fee2e2;
+    padding: 6px 10px;
+    border-radius: 6px;
+    display: inline-block;
+}
 

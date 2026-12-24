@@ -25,6 +25,39 @@ searchInput.addEventListener("input", function () {
 
 const statusOrder = ["todo", "doing", "done"];
 const taskLists = document.querySelectorAll(".task-list");
+taskLists.forEach(list => {
+
+    list.addEventListener("dragover", function (event) {
+        event.preventDefault();
+
+        list.classList.add("drag-over");
+    });
+
+    list.addEventListener("dragleave", function (event) {
+        if (!list.contains(event.relatedTarget)) {
+            list.classList.remove("drag-over");
+        }
+    });
+
+    list.addEventListener("drop", function (event) {
+        event.preventDefault();
+
+        const taskId = Number(event.dataTransfer.getData("text/plain"));
+
+        const task = tasks.find(task => task.id === taskId);
+
+        if (task) {
+            task.status = list.dataset.status;
+
+            saveTasks();
+            render();
+        }
+
+        list.classList.remove("drag-over");
+    });
+
+});
+
 const taskCounts = document.querySelectorAll(".task-count");
 
 function render() {
@@ -44,6 +77,9 @@ function render() {
         const taskCard = document.createElement("article");
         taskCard.className = "task-card";
 
+        taskCard.draggable = true;
+        taskCard.dataset.id = task.id;
+
         const currentIndex = statusOrder.indexOf(task.status);
 
         const priorityLabel = document.createElement("span");
@@ -52,6 +88,29 @@ function render() {
 
         const taskTitle = document.createElement("h4");
         taskTitle.textContent = task.title;
+
+        // Display task due date
+        if (task.dueDate) {
+            const dueDateLabel = document.createElement("p");
+            dueDateLabel.className = "task-due-date-label";
+
+            dueDateLabel.textContent = `Due: ${task.dueDate}`;
+
+            // Get today's date in local time
+            const now = new Date();
+            const today = new Date(
+                now.getTime() - now.getTimezoneOffset() * 60000
+            ).toISOString().split("T")[0];
+
+            // Highlight overdue tasks (excluding completed tasks)
+            if (task.dueDate < today && task.status !== "done") {
+                dueDateLabel.classList.add("overdue");
+                dueDateLabel.textContent = `Overdue: ${task.dueDate}`;
+            }
+
+            taskCard.appendChild(dueDateLabel);
+        }
+
 
         const actions = document.createElement("div");
         actions.className = "task-actions";
@@ -73,6 +132,22 @@ function render() {
             task => task.status === statusOrder[index]
         ).length;
     });
+
+        const totalTasks = tasks.length;
+    const completedTasks = tasks.filter(
+        task => task.status === "done"
+    ).length;
+
+    const progressPercentage = totalTasks === 0
+        ? 0
+        : Math.round((completedTasks / totalTasks) * 100);
+
+    document.querySelector("#progress-text").textContent =
+        `${progressPercentage}% Complete`;
+
+    document.querySelector("#progress-bar").style.width =
+        `${progressPercentage}%`;
+
 }
 
 render();
@@ -81,12 +156,14 @@ render();
 const addTaskForm = document.querySelector(".add-task-form");
 const taskInput = document.querySelector(".add-task-form input");
 const prioritySelect = document.querySelector(".add-task-form select");
+const dueDateInput = document.querySelector(".task-due-date");
 
 addTaskForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
     const title = taskInput.value.trim();
     const priority = prioritySelect.value;
+    const dueDate = dueDateInput.value;
 
     if (title === "") {
         alert("Please enter a task title.");
@@ -102,6 +179,7 @@ addTaskForm.addEventListener("submit", function (event) {
         id: Date.now(),
         title: title,
         priority: priority,
+        dueDate: dueDate,
         status: "todo"
     };
 
@@ -116,6 +194,32 @@ addTaskForm.addEventListener("submit", function (event) {
 
 
 const kanbanBoard = document.querySelector(".kanban-board");
+
+kanbanBoard.addEventListener("dragstart", function (event) {
+    const taskCard = event.target.closest(".task-card");
+
+    if (!taskCard) {
+        return;
+    }
+
+    event.dataTransfer.setData("text/plain", taskCard.dataset.id);
+    event.dataTransfer.effectAllowed = "move";
+
+    taskCard.classList.add("dragging");
+});
+
+kanbanBoard.addEventListener("dragend", function (event) {
+    const taskCard = event.target.closest(".task-card");
+
+    if (taskCard) {
+        taskCard.classList.remove("dragging");
+    }
+
+    taskLists.forEach(list => {
+        list.classList.remove("drag-over");
+    });
+});
+
 
 kanbanBoard.addEventListener("click", function (event) {
     const button = event.target.closest("button");
