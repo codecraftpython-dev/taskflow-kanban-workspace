@@ -1,25 +1,43 @@
-# TaskFlow – Kanban Workspace
+# TaskFlow – Collaborative Kanban Workspace
 
-TaskFlow is a simple and responsive Kanban board built to organize tasks and track project progress. It allows users to add, move, and delete tasks across different workflow stages.
+TaskFlow is a responsive and interactive Kanban workspace designed to organize tasks and track project progress. It allows users to create, manage, search, and move tasks across different workflow stages with persistent browser storage.
 
 ## Features
 
-- Three task columns: To Do, In Progress, and Done.
-- Add new tasks with title and priority.
+### Task Management
+- Three workflow columns: To Do, In Progress, and Done.
+- Add new tasks with a title, priority, and due date.
 - High, Medium, and Low priority labels.
-- Task validation to prevent empty titles and missing priorities.
+- Input validation for task creation.
 - Move tasks between columns using navigation buttons.
 - Delete tasks with a confirmation dialog.
 - Automatically updated task counts.
-- Disabled navigation arrows at column boundaries.
-- Responsive layout for desktop and mobile screens.
+
+### Drag and Drop
+- Move task cards between columns using HTML5 Drag and Drop API.
+- Visual highlighting of the target column during dragging.
+- Empty columns support task dropping.
+- Navigation buttons provide an alternative to dragging.
+
+### Productivity Features
+- Dynamic task completion progress bar.
+- Overdue task warnings with visual indicators.
+- Completed tasks are excluded from overdue warnings.
+- Real-time task search and filtering.
+
+### Data Persistence and API
 - Save tasks using browser localStorage.
 - Tasks remain available after refreshing the page.
 - Import sample tasks using the Fetch API.
 - Fetch sample data from JSONPlaceholder.
-- Display loading state while importing tasks.
-- Handle API errors using try/catch.
-- Search and filter tasks by title in real time.
+- Loading state during API requests.
+- Error handling using try/catch.
+
+### Responsive Design and Accessibility
+- Responsive layout for desktop and mobile screens.
+- Keyboard-accessible task movement buttons.
+- Visible keyboard focus indicators.
+- Mobile-friendly form and task layout.
 
 ## Tech Stack
 
@@ -27,8 +45,11 @@ TaskFlow is a simple and responsive Kanban board built to organize tasks and tra
 - CSS3
 - Vanilla JavaScript
 - DOM Manipulation
-- JavaScript Arrays
+- JavaScript Arrays and Objects
 - Event Listeners and Event Delegation
+- HTML5 Drag and Drop API
+- Fetch API
+- Browser localStorage
 
 ## Project Structure
 
@@ -46,7 +67,7 @@ taskflow-kanban-workspace/
 
 ## Getting Started
 
-1. Clone this repository:
+1. Clone the repository:
 
    ```bash
    git clone https://github.com/codecraftpython-dev/taskflow-kanban-workspace.git
@@ -54,24 +75,37 @@ taskflow-kanban-workspace/
 
 2. Open the project folder in VS Code.
 
-3. Open `index.html` in your browser or use the Live Server extension.
+3. Open `index.html` in your browser or use the VS Code Live Server extension.
+
+No additional dependencies or installation are required.
 
 ## How It Works
 
 - Tasks are stored in a JavaScript array of objects.
 - The `render()` function dynamically displays tasks in their respective columns.
-- Users can add tasks by submitting the form.
-- Move buttons update task status.
-- Delete buttons remove tasks after confirmation.
-- Column counts update automatically whenever the board changes.
+- Event delegation handles task actions.
+- Task changes are saved to browser localStorage.
+- The Fetch API imports sample tasks from JSONPlaceholder.
+- Search filters tasks dynamically by title.
+- The progress bar calculates the percentage of completed tasks.
+- Due dates are checked to identify overdue tasks.
 
-**Note:** Tasks are currently stored in memory and reset when the page is reloaded.
+## Screenshots
 
-## Current Status
+Project screenshots will be available in the `assets/` folder.
+
+## Deployment
+
+**Live Demo:** [Add your GitHub Pages URL here after deployment]
+
+**GitHub Repository:** https://github.com/codecraftpython-dev/taskflow-kanban-workspace
+
+## Project Status
 
 - Week 1: Static Kanban board UI completed.
 - Week 2: Interactive task management completed.
 - Week 3: Local storage, API integration, and live search completed.
+- Week 4: Drag-and-drop, responsive improvements, progress tracking, overdue warnings, and deployment preparation completed.
 
 ## Author
 
