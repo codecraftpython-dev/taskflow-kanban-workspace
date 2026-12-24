@@ -502,3 +502,8 @@ select:focus-visible {
     display: inline-block;
 }
 
+@media (min-width: 901px) {
+    .search-container {
+        margin-left: 12px;
+    }
+}

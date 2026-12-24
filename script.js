@@ -9,7 +9,12 @@ try {
 }
 
 function saveTasks() {
-    localStorage.setItem("taskflowTasks", JSON.stringify(tasks));
+    try {
+        localStorage.setItem("taskflowTasks", JSON.stringify(tasks));
+    } catch (error) {
+        console.error("Unable to save tasks:", error);
+        alert("Unable to save tasks. Your browser storage may be full or unavailable.");
+    }
 }
 
 
@@ -237,6 +242,10 @@ kanbanBoard.addEventListener("click", function (event) {
 
         const task = tasks.find(task => task.id === taskId);
 
+        if (!task) {
+            return;
+        }
+
         const currentIndex = statusOrder.indexOf(task.status);
 
         if (button.classList.contains("move-left") && currentIndex > 0) {
@@ -290,6 +299,7 @@ importTaskButton.addEventListener("click", async function () {
                 id: Date.now() + Math.random(),
                 title: item.title,
                 priority: "medium",
+                dueDate: "",
                 status: item.completed ? "done" : "todo"
             };
 
